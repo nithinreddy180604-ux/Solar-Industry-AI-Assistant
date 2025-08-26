@@ -1,0 +1,11 @@
+# x86 -> ARM
+mov eax, 1	mov r0, #1
+add ebx, eax	add r1, r1, r0
+push ecx	push {r2}
+pop edx	pop {r3}
+sub esp, 4	sub sp, sp, #4
+call my_func	bl my_func
+ret	bx lr
+mov [eax], ebx	str r1, [r0]
+mov ecx, [eax+4]	ldr r2, [r0, #4]
+jmp label	b label
